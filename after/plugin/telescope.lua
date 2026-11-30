@@ -24,12 +24,13 @@ require('telescope').setup({
   extensions = {
     fzf = {
       fuzzy = true,
-      override_generic_sorter = true,
-      override_file_sorter = true,
+      override_generic_sorter = false,
+      override_file_sorter = false,
       case_mode = "smart_case",
     },
     frecency = {
       auto_validate = false,
+      show_scores = true
     },
   },
 })
@@ -37,7 +38,7 @@ require('telescope').setup({
 require('telescope').load_extension('frecency')
 require('telescope').load_extension('fzf')
 
-vim.keymap.set('n', '<leader>pf', function()
+vim.keymap.set('n', '<leader>f', function()
   require('telescope').extensions.frecency.frecency({
     workspace = 'CWD',
     hidden = true,
@@ -46,7 +47,7 @@ end, {})
 
 vim.keymap.set('n', '<C-p>', builtin.git_files, {})
 
-vim.keymap.set('n', '<leader>ps', function()
+vim.keymap.set('n', '<leader>s', function()
   local ok, search = pcall(vim.fn.input, "Grep > ")
   if not ok or search == "" then
     return

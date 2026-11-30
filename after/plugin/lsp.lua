@@ -64,3 +64,11 @@ lsp.setup()
 vim.diagnostic.config({
     virtual_text = true
 })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(ev)
+        vim.schedule(function()
+            pcall(vim.api.nvim_buf_del_keymap, ev.buf, "n", "go")
+        end)
+    end,
+})

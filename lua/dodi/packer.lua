@@ -11,9 +11,11 @@ return require('packer').startup(function(use)
 
     use 'catgoose/nvim-colorizer.lua'
 
+    use 'nvim-tree/nvim-web-devicons'
+
     use {
         'nvim-lualine/lualine.nvim',
-        requires = { 'nvim-tree/nvim-web-devicons', opt = true }
+        requires = { 'nvim-tree/nvim-web-devicons' }
     }
 
 	use {
@@ -103,6 +105,11 @@ return require('packer').startup(function(use)
         'ThePrimeagen/harpoon',
         branch = 'harpoon2',
         requires = { {'nvim-lua/plenary.nvim'} }
+    }
+    
+    use { 
+        'otavioschwanck/arrow.nvim',
+        requires = { 'nvim-tree/nvim-web-devicons' },
     }
 
 	use('mbbill/undotree')
