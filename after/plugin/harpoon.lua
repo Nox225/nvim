@@ -13,9 +13,29 @@
 
 local harpoon = require("harpoon")
 
--- REQUIRED
-harpoon:setup()
--- REQUIRED
+-- filenames set without full paths
+harpoon:setup({
+    default = {
+        display = function(item)
+            local filename = vim.fn.fnamemodify(item.value, ":t")
+            local list = harpoon:list()
+            local duplicates = 0
+
+            for i = 1, list:length() do
+                local other = list:get(i)
+                if other and vim.fn.fnamemodify(other.value, ":t") == filename then
+                    duplicates = duplicates + 1
+                end
+            end
+
+            if duplicates > 1 then
+                return filename .. " — " .. vim.fn.fnamemodify(item.value, ":h")
+            end
+
+            return filename
+        end,
+    },
+})
 
 vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
 vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)

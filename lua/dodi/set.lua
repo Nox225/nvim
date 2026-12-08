@@ -87,3 +87,12 @@ vim.keymap.set("n", "<leader>gf", "<cmd>LazyGitCurrentFile<CR>", { silent = true
 vim.keymap.set("n", "<leader>gl", "<cmd>LazyGitFilter<CR>", { silent = true, desc = "LazyGit log (project)" })
 vim.keymap.set("n", "<leader>gL", "<cmd>LazyGitFilterCurrentFile<CR>", { silent = true, desc = "LazyGit log (file)" })
 
+
+-- Copy yanks to the system clipboard
+vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function()
+        if vim.v.event.operator == "y" then
+            vim.fn.setreg("+", vim.fn.getreg('"'), vim.fn.getregtype('"'))
+        end
+    end,
+})
